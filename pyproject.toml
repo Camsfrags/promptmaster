@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptmaster"
+version = "0.1.0"
+description = "Agent CLI especializado em construir prompts de alta qualidade para LLMs."
+authors = [{ name = "Cams", email = "cams@climbstrategy.com" }]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "anthropic>=0.40.0",
+    "click>=8.1.0",
+    "rich>=13.7.0",
+    "tomli>=2.0.0; python_version < '3.11'",
+    "platformdirs>=4.0.0",
+]
+
+[project.scripts]
+promptmaster = "promptmaster.cli:main"
+pm = "promptmaster.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+promptmaster = ["prompts/*.md"]
